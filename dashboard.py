@@ -1,4 +1,5 @@
 import flet as ft
+from conexion import conectar 
 
 def dashboard_view(page: ft.Page):
 
@@ -63,7 +64,52 @@ def dashboard_view(page: ft.Page):
             ft.dropdown.Option("Atletismo")
         ]
     )
+    def guardar(e): 
+            conexion = conectar()
+            cursor = conexion.cursor()
 
+            sql = """ 
+            INSERT INTO alumnos(
+            matricula,
+            apellido_paterno,
+            apellido_materno,
+            nombres,
+            curp,
+            especialidad,
+            telefono,
+            ciudad_origen,
+            estado,
+            deporte
+     )
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+            """
+            cursor.execute(
+                sql, 
+                (
+                       matricula.value,
+                         apellido_paterno.value, 
+                         apellido_materno.value, 
+                         nombres.value,
+                         curp.value,
+                         especialidad.value,
+                         telefono.value,
+                         ciudad.value,
+                         estado.value,
+                         deporte.value
+                )
+                       
+                 
+                  )
+            
+
+            conexion.commit()
+
+            conexion.close()
+
+            print("Alumno guardado correctamente")
+
+            def buscar(e):
+                 print("BOTON BUSCAR FUNCIONA")
     return ft.Column(
         [
             ft.Text(
@@ -83,10 +129,16 @@ def dashboard_view(page: ft.Page):
             estado,
             deporte,
 
+    
+
             ft.Row(
                 [
-                    ft.ElevatedButton("Guardar"),
-                    ft.ElevatedButton("Buscar"),
+                    ft.ElevatedButton(
+                        "Guardar",
+                        on_click=guardar
+                    ),
+                    ft.ElevatedButton("Buscar", 
+                                      on_click="buscar"),
                     ft.ElevatedButton("Modificar"),
                     ft.ElevatedButton("Eliminar")
                 ]
