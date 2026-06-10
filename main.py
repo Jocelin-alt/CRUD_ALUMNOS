@@ -5,6 +5,8 @@ def main(page: ft.Page):
 
     page.title = "Sistema CRUD Alumnos"
 
+    page.bgcolor = "#FEFBF2"
+
     page.window_width = 900
     page.window_height = 700
 
